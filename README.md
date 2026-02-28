@@ -1,6 +1,6 @@
 # Aluguel de Veículos
 
-O CarRental System é uma aplicação web voltada para pequenas e médias locadoras independentes. Ele centraliza todo o ciclo de locação — da visualização dos veículos e reserva pelo cliente à gestão administrativa da frota e dos contratos — reduzindo a fragmentação de ferramentas e aumentando a eficiência operacional.
+O CarRental System é uma aplicação web constrúida para o Trabalho Interdisplicar do curso de Engenharia de Software da PUC Minas, voltada para pequenas e médias locadoras independentes. Ele centraliza todo o ciclo de locação — da visualização dos veículos e reserva pelo cliente à gestão administrativa da frota e dos contratos — reduzindo a fragmentação de ferramentas e aumentando a eficiência operacional.
 
 Construído com Java 17, Spring Boot, Thymeleaf e MySQL, o sistema oferece portal do cliente, telas de atendimento e um painel administrativo. A proposta é disponibilizar uma solução acessível, dinâmica e integrada, com foco em clareza para o usuário e controle para o gestor.
 
