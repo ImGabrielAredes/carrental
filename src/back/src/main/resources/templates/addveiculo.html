@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/styles/addveiculo.css}">
+    <title>Adicionar Veículo - Car Rental System</title>
+</head>
+<body>
+    
+    <header>
+        <div class="logo">
+            <a th:href="@{/}"><img th:src="@{/img/CAR-RENTAL.png}" alt="Logo"></a>
+        </div>
+        <div class="user">
+            <a href="#"><img th:src="@{/img/iconuser.png}" alt="Perfil"></a>
+        </div>
+    </header>
+    
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="main-principal with-sidebar">
+        
+        <div class="page-header">
+            <h1>Novo Veículo</h1>
+            <p>Preencha os detalhes para adicionar à frota.</p>
+        </div>
+
+        <form th:action="@{/salvar-veiculo}" method="post" th:object="${veiculo}" enctype="multipart/form-data" class="form-grid">
+            
+            <div class="column-media">
+                <div class="card-upload">
+                    <h3>Foto do Veículo</h3>
+                    <div class="image-preview-area" id="imageBox">
+                        <img id="preview-img" alt="Pré-visualização" />
+                        <div class="upload-placeholder" id="placeholder-text">
+                            <span>📷</span>
+                            <p>Clique para selecionar uma imagem</p>
+                        </div>
+                    </div>
+                    
+                    <input id="imagem" name="imagem" type="file" accept="image/jpeg,image/png,image/webp" style="display:none;" />
+                    
+                    <div class="upload-actions">
+                        <button type="button" class="btn-secondary" id="btn-anexar">Escolher Foto</button>
+                        <button type="button" class="btn-danger-link" id="btn-retirar" style="display:none;">Remover</button>
+                    </div>
+                    <p class="hint">JPG, PNG ou WebP (Máx. 5MB)</p>
+                </div>
+
+                <div class="card-status mt-4">
+                    <h3>Disponibilidade</h3>
+                    <label for="status-veiculo">Status Inicial</label>
+                    <select id="status-veiculo" th:field="*{statusVeiculo}" class="form-select" required>
+                        <option th:each="st : ${statusOptions}" th:value="${st}" th:text="${st}">Status</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="column-data">
+                <div class="card-form">
+                    <h3>Informações Principais</h3>
+                    
+                    <div class="form-group">
+                        <label>Modelo (Nome Curto)</label>
+                        <input type="text" th:field="*{modelo}" placeholder="Ex: Honda Civic" class="form-input" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nome Completo / Versão</label>
+                        <input type="text" th:field="*{nome}" placeholder="Ex: Honda Civic Touring 1.5 Turbo" class="form-input" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Descrição Comercial</label>
+                        <textarea th:field="*{descricao}" placeholder="Descreva os diferenciais do carro para o cliente..." class="form-textarea" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Especificações Técnicas</label>
+                        <textarea th:field="*{especificacao}" placeholder="Motor, Câmbio, Ar-condicionado, etc." class="form-textarea" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="card-form mt-4">
+                    <h3>Precificação</h3>
+                    <div class="price-grid">
+                        <div class="form-group">
+                            <label>Valor Hora (R$)</label>
+                            <input id="valorHora" type="number" step="0.01" min="0" th:field="*{valorHora}" placeholder="0,00" class="form-input" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Valor Diária (R$)</label>
+                            <input id="valorDiaria" type="number" step="0.01" min="0" th:field="*{valorDiaria}" placeholder="0,00" class="form-input" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a th:href="@{/painel-administrativo}" class="btn-cancel">Cancelar</a>
+                    <button type="submit" class="btn-save">Salvar Veículo</button>
+                </div>
+            </div>
+
+        </form>
+    </main>
+
+    <footer class="with-sidebar-footer">
+        <div class="footer-content">
+            <div class="footer-section brand">
+                <h3>Car Rental System</h3>
+                <p>A melhor experiência em mobilidade urbana. <br>Seu destino, nossa paixão.</p>
+            </div>
+            <div class="footer-section links">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Frotas</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Ajuda</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Fale Conosco</h3>
+                <p><span>📍</span> Av. Brasil, 1000 - Belo Horizonte</p>
+                <p><span>📞</span> (31) 3333-9999</p>
+                <p><span>✉️</span> contato@carrental.com.br</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Car Rental System - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        (function(){
+            const input = document.getElementById('imagem');
+            const anexar = document.getElementById('btn-anexar');
+            const retirar = document.getElementById('btn-retirar');
+            const imageBox = document.getElementById('imageBox');
+            const previewImg = document.getElementById('preview-img');
+            const placeholder = document.getElementById('placeholder-text');
+
+            imageBox.addEventListener('click', () => input.click());
+            anexar.addEventListener('click', (e) => { e.stopPropagation(); input.click(); });
+
+            input.addEventListener('change', () => {
+                const file = input.files && input.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImg.src = e.target.result;
+                    previewImg.style.display = 'block';
+                    placeholder.style.display = 'none';
+                    retirar.style.display = 'inline-block';
+                    anexar.textContent = 'Trocar Foto';
+                };
+                reader.readAsDataURL(file);
+            });
+
+            retirar.addEventListener('click', (e) => {
+                e.stopPropagation();
+                input.value = '';
+                previewImg.removeAttribute('src');
+                previewImg.style.display = 'none';
+                placeholder.style.display = 'flex';
+                retirar.style.display = 'none';
+                anexar.textContent = 'Escolher Foto';
+            });
+        })();
+    </script>
+</body>
+</html>

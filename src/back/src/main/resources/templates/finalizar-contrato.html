@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/styles/finalizacao-contrato.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Finalização de Contrato</title>
+</head>
+<body>
+    
+    <header>
+        <div class="logo">
+            <a th:href="@{/}"><img th:src="@{/img/CAR-RENTAL.png}" alt="Logo"></a>
+        </div>
+        <div class="user">
+            <a href="#"><img th:src="@{/img/iconuser.png}" alt="Usuário"></a>
+        </div>
+    </header>
+
+    <div class="layout-wrapper">
+        <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+        <main>
+            <div class="container">
+                <div class="page-header">
+                    <h1>Finalizar Contrato</h1>
+                    <p>Revise os valores e registre avarias ou multas se necessário.</p>
+                </div>
+
+                <div id="feedback" class="feedback-box" style="display:none;"></div>
+
+                <div class="checkout-grid">
+                    
+                    <div class="info-column">
+                        <div class="card info-card">
+                            <div class="card-header">
+                                <i class="fas fa-car"></i> Veículo e Cliente
+                            </div>
+                            <div class="card-body">
+                                <div class="vehicle-display">
+                                    <div class="img-wrapper" id="imgBox">
+                                        </div>
+                                    <div class="vehicle-text">
+                                        <h3 id="veiculoNome">--</h3>
+                                        <div class="client-info">
+                                            <i class="fas fa-user-circle"></i> 
+                                            <span id="clienteNome">--</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="divider"></div>
+
+                                <div class="dates-timeline">
+                                    <div class="date-point">
+                                        <span class="label">Retirada</span>
+                                        <span class="value" id="dtRetirada">--</span>
+                                    </div>
+                                    <div class="timeline-line"><i class="fas fa-chevron-right"></i></div>
+                                    <div class="date-point">
+                                        <span class="label">Devolução</span>
+                                        <span class="value" id="dtDevolucao">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-column">
+                        <div class="card payment-card">
+                            <div class="card-header">
+                                <i class="fas fa-file-invoice-dollar"></i> Resumo Financeiro
+                            </div>
+                            <div class="card-body payment-body">
+                                
+                                <div class="bill-item">
+                                    <span class="bill-label" id="itemDesc">Item:</span>
+                                    <span class="bill-value" id="valorIndividual">R$ 0,00</span>
+                                </div>
+
+                                <div id="obsInfo" class="bill-extra-info"></div>
+
+                                <div class="bill-total-row">
+                                    <span>Total a Pagar</span>
+                                    <span class="total-amount" id="totalPagar">R$ 0,00</span>
+                                </div>
+
+                                <div class="actions-stack">
+                                    <button id="Add-OBS" class="btn-action btn-outline">
+                                        <i class="fas fa-plus-circle"></i> Adicionar Observação / Multa
+                                    </button>
+                                    
+                                    <button id="Finish" class="btn-action btn-primary">
+                                        <i class="fas fa-check-circle"></i> Confirmar e Finalizar
+                                    </button>
+                                    
+                                    <a id="Cancel" href="/visualizar-ativos" class="btn-action btn-text">
+                                        Cancelar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section brand">
+                <h3>Car Rental System</h3>
+                <p>A melhor experiência em mobilidade urbana. <br>Seu destino, nossa paixão.</p>
+            </div>
+            <div class="footer-section links">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Frotas</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Ajuda</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Fale Conosco</h3>
+                <p><span>📍</span> Av. Brasil, 1000 - Belo Horizonte</p>
+                <p><span>📞</span> (31) 3333-9999</p>
+                <p><span>✉️</span> contato@carrental.com.br</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Car Rental System - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <div id="modalObservacao" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nova Observação</h3>
+                <span class="close-btn" id="closeModal">&times;</span>
+            </div>
+            
+            <form id="formObservacao">
+                <div class="form-group">
+                    <label>Tipo de Observação</label>
+                    <input type="text" id="obsTipo" placeholder="Ex: Multa, Avaria, Atraso" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Valor Adicional (R$)</label>
+                    <input type="number" id="obsValor" step="0.01" placeholder="0,00" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Descrição Detalhada</label>
+                    <textarea id="obsDescricao" rows="3" placeholder="Detalhes da observação..."></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="btnCancelObs">Cancelar</button>
+                    <button type="button" class="btn-save" id="btnSaveObs">Salvar Observação</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showFeedback(text, isError=false){
+            const fb = document.getElementById('feedback');
+            fb.textContent = text;
+            fb.style.display = 'block';
+            // Pequeno ajuste de estilo via JS para combinar com CSS novo
+            fb.className = isError ? 'feedback-box error' : 'feedback-box success';
+        }
+
+        let observacaoData = null;
+        let contratoBaseTotal = 0;
+
+        const params = new URLSearchParams(window.location.search);
+        const contratoId = params.get('contratoId');
+
+        function formatDate(dt){
+            if(!dt) return '-';
+            const d = new Date(dt);
+            if(Number.isNaN(d.getTime())) return dt;
+            return d.toLocaleString('pt-BR');
+        }
+        function formatCurrency(v){
+            return Number(v).toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+        }
+
+        async function load(){
+            if(!contratoId){ showFeedback('Contrato inválido', true); return; }
+            try{
+                const res = await fetch(`/api/contratos/${contratoId}`);
+                if(!res.ok){ throw new Error('Falha ao obter contrato'); }
+                const c = await res.json();
+                
+                document.getElementById('dtRetirada').textContent = formatDate(c.dataRetirada);
+                document.getElementById('dtDevolucao').textContent = formatDate(c.dataDevolucao);
+                document.getElementById('itemDesc').textContent = c.item;
+                document.getElementById('valorIndividual').textContent = formatCurrency(c.valorIndividual);
+                contratoBaseTotal = Number(c.valorTotal);
+                document.getElementById('totalPagar').textContent = formatCurrency(contratoBaseTotal);
+                document.getElementById('veiculoNome').textContent = c.veiculoNome;
+                // Ajuste leve para manter formatação visual
+                document.getElementById('clienteNome').textContent = `${c.clienteNome} • ${c.clienteTelefone}`;
+                
+                const imgBox = document.getElementById('imgBox');
+                // Estilo inline mantido mas classe css controla o layout pai
+                imgBox.innerHTML = c.imageUrl ? `<img src="${c.imageUrl}" alt="Veículo" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"/>` : '<div class="no-img">Sem foto</div>';
+            }catch(err){ showFeedback(err.message, true); }
+        }
+
+        const modal = document.getElementById("modalObservacao");
+        const btnOpenModal = document.getElementById("Add-OBS");
+        const btnCloseSpan = document.getElementById("closeModal");
+        const btnCancelObs = document.getElementById("btnCancelObs");
+        const btnSaveObs = document.getElementById("btnSaveObs");
+
+        btnOpenModal.onclick = function() {
+            modal.style.display = "flex";
+        }
+
+        function closeModalFunc() { modal.style.display = "none"; }
+        btnCloseSpan.onclick = closeModalFunc;
+        btnCancelObs.onclick = closeModalFunc;
+        window.onclick = function(event) { if (event.target == modal) { closeModalFunc(); } }
+
+        btnSaveObs.onclick = function() {
+            const tipo = document.getElementById('obsTipo').value;
+            const valor = document.getElementById('obsValor').value;
+            const descricao = document.getElementById('obsDescricao').value;
+
+            if(!tipo || !valor) {
+                alert("Preencha o Tipo e o Valor.");
+                return;
+            }
+
+            const agora = new Date();
+            
+            observacaoData = {
+                dataHora: agora.toISOString().slice(0,19), 
+                tipoObservacao: tipo,
+                valorAdicional: parseFloat(valor),
+                status: "PENDENTE", 
+                descricao: descricao
+            };
+
+            closeModalFunc();
+            showFeedback("Observação registrada! Clique em 'Confirmar e Finalizar' para concluir.");
+
+            // Estilizando a inserção da observação
+            document.getElementById('obsInfo').innerHTML = `<div class="extra-item"><strong>${tipo}</strong>: ${formatCurrency(parseFloat(valor))}</div>`;
+            document.getElementById('totalPagar').textContent = formatCurrency(contratoBaseTotal + parseFloat(valor));
+
+            // Mudança visual do botão
+            btnOpenModal.innerHTML = '<i class="fas fa-edit"></i> Obs. Registrada (Editar)';
+            btnOpenModal.classList.add('active'); // Classe CSS para estado ativo
+        }
+
+        document.getElementById('Finish').addEventListener('click', () => {
+            if(!contratoId){ showFeedback('Contrato inválido', true); return; }
+
+            const dto = observacaoData ? {
+                tipoObservacao: observacaoData.tipoObservacao || null,
+                descricaoObservacao: observacaoData.descricao || null,
+                valorAdicional: observacaoData.valorAdicional ?? null
+            } : {
+                tipoObservacao: null,
+                descricaoObservacao: null,
+                valorAdicional: null
+            };
+
+            try {
+                sessionStorage.setItem(`contratoObs:${contratoId}`, JSON.stringify(dto));
+            } catch {}
+
+            window.location.href = `/pagamento?contratoId=${contratoId}`;
+        });
+
+        load();
+    </script>
+</body>
+</html>

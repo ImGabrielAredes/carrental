@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/styles/cadastro2.css}">
+    <title>Confirmar Exclusão</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a th:href="@{/painel-administrativo}"><img th:src="@{/img/CAR-RENTAL-1.png}" alt="Logo"></a>
+        </div>
+    </header>
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <main class="with-sidebar">
+        <div id="titulo-cadastro">
+            <h1>Tem certeza que deseja excluir este atendente?</h1>
+        </div>
+        <form th:action="@{'/admin/locadores/' + ${locador.id} + '/excluir'}" method="post">
+            <div id="buttons">
+                <a th:href="@{/painel-administrativo}" id="voltar-login-btn">Cancelar</a>
+                <input type="submit" value="Excluir" id="registrar-btn">
+            </div>
+        </form>
+    </main>
+    <footer>
+        <p>© 2025 Car Rental System - Todos os direitos reservados</p>
+    </footer>
+</body>
+</html>

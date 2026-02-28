@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* --- VARIÁVEIS DO TEMA --- */
+:root {
+    --primary-blue: #1E2A38;
+    --action-orange: #F0A500;
+    --action-hover: #d18f00;
+    --bg-cream: #F9F7F2;
+    --bg-white: #FFFFFF;
+    --text-dark: #333333;
+    --text-gray: #666666;
+    --border-light: #EEEEEE;
+    --success-green: #2e7d32;
+    --danger-red: #c62828;
+    --header-height: 110px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- HEADER --- */
+header {
+    background-color: var(--primary-blue);
+    padding: 0 40px;
+    height: var(--header-height);
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+header .logo img { height: 120px; width: auto; object-fit: contain; }
+header .user img { 
+    height: 45px; border-radius: 50%; 
+    border: 2px solid rgba(255,255,255,0.2); 
+    transition: transform 0.2s;
+}
+header .user img:hover { transform: scale(1.1); border-color: var(--action-orange); }
+
+/* --- LAYOUT WRAPPER (Para Sidebar) --- */
+.layout-wrapper {
+    display: flex;
+    flex: 1;
+    width: 100%;
+}
+
+/* --- MAIN --- */
+main {
+    flex: 1;
+    padding: 40px;
+    /* Assumindo que a sidebar empurra o conteúdo ou é fixa. 
+       Se a sidebar for fixa (position:fixed), adicione margin-left: 250px aqui */
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.container { width: 100%; max-width: 900px; margin: 0 auto; }
+
+.page-header { margin-bottom: 30px; text-align: left; }
+.page-header h1 { font-size: 32px; font-weight: 700; color: var(--primary-blue); margin: 0; }
+.page-header p { font-size: 16px; color: var(--text-gray); margin-top: 5px; }
+
+/* --- FEEDBACK BOX --- */
+.feedback-box {
+    padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; text-align: center;
+}
+.feedback-box.success { background-color: #e8f5e9; color: var(--success-green); border: 1px solid #c8e6c9; }
+.feedback-box.error { background-color: #ffebee; color: var(--danger-red); border: 1px solid #ffcdd2; }
+
+/* --- DETAILS CARD --- */
+.details-card {
+    background-color: var(--bg-white);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.card-header-title {
+    background-color: #f8f9fa;
+    padding: 15px 25px;
+    border-bottom: 1px solid var(--border-light);
+    font-weight: 600;
+    color: var(--primary-blue);
+    font-size: 18px;
+    display: flex; align-items: center; gap: 10px;
+}
+
+.content-wrapper {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+}
+
+/* --- ESQUERDA: DATES (TIMELINE) --- */
+.dates-section {
+    flex: 1;
+    padding: 30px;
+    min-width: 300px;
+    border-right: 1px solid var(--border-light);
+    display: flex; flex-direction: column; justify-content: center;
+}
+
+.timeline-item {
+    display: flex; align-items: center; gap: 15px;
+}
+
+.timeline-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: white;
+    flex-shrink: 0;
+}
+.timeline-icon.start { background-color: var(--primary-blue); }
+.timeline-icon.end { background-color: var(--action-orange); }
+
+.timeline-content label {
+    font-size: 12px; text-transform: uppercase; color: #888; font-weight: 600; display: block;
+}
+.timeline-content .date-value {
+    font-size: 18px; font-weight: 600; color: var(--text-dark); margin: 0;
+}
+
+.timeline-connector {
+    width: 2px; height: 40px;
+    background-color: #ddd;
+    margin-left: 19px; /* Metade do ícone (40/2) - Metade da linha (2/2) */
+    margin-top: 5px; margin-bottom: 5px;
+}
+
+/* --- DIREITA: SUMMARY --- */
+.summary-section {
+    flex: 1;
+    padding: 30px;
+    min-width: 300px;
+    background-color: #FAFAFA;
+    display: flex; align-items: center;
+}
+
+.summary-box {
+    width: 100%;
+    background-color: white;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.summary-row {
+    display: flex; justify-content: space-between; margin-bottom: 10px;
+}
+
+.summary-row.header span {
+    font-size: 12px; text-transform: uppercase; color: #888; font-weight: 600;
+}
+
+.summary-row.content {
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 15px; margin-bottom: 15px;
+    align-items: center;
+}
+
+.vehicle-name {
+    font-size: 16px; font-weight: 600; color: var(--primary-blue);
+}
+
+.total-price {
+    font-size: 22px; font-weight: 700; color: var(--action-orange);
+}
+
+.summary-footer-note {
+    font-size: 11px; color: #999; text-align: center; font-style: italic;
+}
+
+/* --- ACTION BUTTONS --- */
+.action-buttons {
+    display: flex; justify-content: flex-end; gap: 15px; margin-top: 20px;
+}
+
+.btn-cancel, .btn-confirm {
+    text-decoration: none; padding: 12px 25px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+}
+
+.btn-cancel {
+    background-color: transparent; border: 1px solid #ccc; color: var(--text-gray);
+}
+.btn-cancel:hover {
+    background-color: #f0f0f0; color: var(--text-dark); border-color: #bbb;
+}
+
+.btn-confirm {
+    background-color: var(--action-orange); color: white; border: none;
+    box-shadow: 0 4px 6px rgba(240, 165, 0, 0.2);
+}
+.btn-confirm:hover {
+    background-color: var(--action-hover); transform: translateY(-2px);
+}
+
+/* --- FOOTER --- */
+footer { background-color: var(--primary-blue); color: var(--bg-cream); padding-top: 40px; width: 100%; border-top: 5px solid var(--action-orange); margin-top: auto; }
+.footer-content { display: flex; justify-content: space-around; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; padding-bottom: 20px; }
+.footer-section { flex: 1; min-width: 250px; padding: 0 20px; margin-bottom: 20px; }
+.footer-section h3 { color: #fff; font-size: 18px; margin-bottom: 15px; font-weight: 600; }
+.footer-section h3::after { content: ''; display: block; width: 50px; height: 2px; background-color: var(--action-orange); margin-top: 5px; }
+.footer-section p, .footer-section ul li a { font-size: 14px; color: #cbd5e0; text-decoration: none; line-height: 1.6; }
+.footer-section ul { list-style: none; padding: 0; }
+.footer-section ul li { margin-bottom: 8px; }
+.footer-section ul li a:hover { color: var(--action-orange); padding-left: 5px; transition: 0.3s; }
+.footer-bottom { background-color: rgba(0, 0, 0, 0.2); text-align: center; padding: 15px; font-size: 13px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+/* --- RESPONSIVO --- */
+@media (max-width: 768px) {
+    .dates-section { border-right: none; border-bottom: 1px solid var(--border-light); }
+    .content-wrapper { flex-direction: column; }
+    .action-buttons { flex-direction: column-reverse; }
+    .btn-cancel, .btn-confirm { width: 100%; justify-content: center; }
+    footer { padding-left: 0; } /* Reseta padding em mobile */
+}

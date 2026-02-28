@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/styles/perfil-editar.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Editar Perfil - Car Rental System</title>
+</head>
+<body>
+    
+    <header>
+        <div class="logo">
+            <a th:href="@{/}"><img th:src="@{/img/CAR-RENTAL.png}" alt="Logo"></a>
+        </div>
+        <div class="user">
+            <a th:href="@{/perfil}"><img th:src="@{/img/iconuser.png}" alt="Usuário"></a>
+        </div>
+    </header>
+
+    <div class="layout-wrapper">
+        <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+        <main>
+            <div class="container">
+                
+                <div class="page-header">
+                    <h1>Editar Perfil</h1>
+                    <p>Atualize suas informações pessoais e de segurança.</p>
+                </div>
+
+                <div class="edit-card">
+                    
+                    <div class="card-header-visual">
+                        <h2 th:text="${usuario.nome}">[Nome do Usuário]</h2>
+                    </div>
+
+                    <div class="card-body">
+                        <form th:action="@{/perfil/editar}" method="post">
+                            
+                            <div class="form-group">
+                                <label for="nome">Nome Completo</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="nome" name="nome" th:value="${usuario.nome}" 
+                                           placeholder="Nome de Usuário" minlength="3" maxlength="100" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="telefone">Telefone</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-phone"></i>
+                                    <input type="text" id="telefone" name="telefone" th:value="${usuario.telefone}" 
+                                           placeholder="Somente números (11 dígitos)" pattern="[0-9]{11}" 
+                                           minlength="11" maxlength="11" inputmode="numeric" required>
+                                </div>
+                                <small class="helper-text">Ex: 11999999999 (DDD + Número)</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="senha">Nova Senha</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="senha" name="senha" 
+                                           placeholder="Nova senha (opcional)" minlength="8" maxlength="40">
+                                </div>
+                                <small class="helper-text">Deixe em branco para manter a senha atual.</small>
+                            </div>
+
+                            <div class="form-actions">
+                                <a th:href="@{/perfil}" class="btn-cancel">Cancelar</a>
+                                <button type="submit" class="btn-save">Salvar Alterações</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section brand">
+                <h3>Car Rental System</h3>
+                <p>A melhor experiência em mobilidade urbana. <br>Seu destino, nossa paixão.</p>
+            </div>
+            <div class="footer-section links">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Frotas</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Ajuda</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Fale Conosco</h3>
+                <p><span>📍</span> Av. Brasil, 1000 - Belo Horizonte</p>
+                <p><span>📞</span> (31) 3333-9999</p>
+                <p><span>✉️</span> contato@carrental.com.br</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Car Rental System - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+</body>
+</html>

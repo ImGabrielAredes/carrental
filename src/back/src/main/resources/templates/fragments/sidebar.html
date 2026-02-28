@@ -1,0 +1,34 @@
+<nav class="sidebar" th:fragment="sidebar" xmlns:sec="http://www.thymeleaf.org/extras/springsecurity" xmlns:th="http://www.thymeleaf.org">
+    <link rel="stylesheet" th:href="@{/styles/sidebar.css}">
+
+    <div class="sidebar-content">
+        
+        <div class="sidebar-section">
+            <div class="sidebar-title">Geral</div>
+            <ul class="sidebar-menu">
+                <li><a th:href="@{/}">Home</a></li>
+                
+                <li sec:authorize="isAuthenticated()"><a th:href="@{/perfil}">Meu Perfil</a></li>
+                
+                <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/visualizar-ativos}">Visualizar Ativos</a></li>
+                <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/visualizar-finalizados}">Contratos Finalizados</a></li>
+                <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/contratos-pendentes}">Contratos Pendentes</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section" sec:authorize="hasRole('ADMIN')">
+            <div class="sidebar-title">Administração</div>
+            <ul class="sidebar-menu">
+                <li><a th:href="@{/painel-administrativo}">Painel Administrativo</a></li>
+                <li><a th:href="@{/cadastro2}">Cadastro de Locador</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section" sec:authorize="isAuthenticated()">
+            <ul class="sidebar-menu">
+                <li><a th:href="@{/logout}" class="logout-link" style="color: #E74C3C;">Sair</a></li>
+            </ul>
+        </div>
+
+    </div>
+</nav>

@@ -1,0 +1,7 @@
+package com.carrentalsystem.app.model;
+
+public class VeiculoIndisponivelException extends RuntimeException {
+    public VeiculoIndisponivelException(String message) {
+        super(message);
+    }
+}

@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --primary-blue: #1E2A38;
+    --action-orange: #F0A500;
+    --text-white: #F9F7F2;
+    --text-muted: #a0aec0;
+    --hover-bg: rgba(255, 255, 255, 0.05);
+    --header-height: 110px; 
+}
+
+.sidebar {
+    position: fixed;
+    top: var(--header-height); 
+    left: 0;
+    width: 250px;
+    height: calc(100vh - var(--header-height)); 
+    background-color: var(--primary-blue);
+    color: var(--text-white);
+    
+    padding: 30px 0 20px 0;
+    
+    box-shadow: 4px 0 15px rgba(0,0,0,0.05);
+    z-index: 900;
+    font-family: 'Poppins', sans-serif;
+    overflow-y: auto;
+}
+
+.with-sidebar {
+    padding-left: 250px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: padding-left 0.3s ease;
+}
+
+.sidebar-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%; 
+}
+
+.sidebar-section {
+    margin-bottom: 25px;
+    padding: 0 15px;
+}
+
+.sidebar-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--action-orange);
+    margin-bottom: 12px;
+    margin-left: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu li {
+    margin-bottom: 5px;
+}
+
+.sidebar-menu a {
+    display: block;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.sidebar-menu a:hover {
+    background-color: var(--hover-bg);
+    color: var(--text-white);
+    border-left-color: var(--action-orange);
+    padding-left: 20px;
+}
+
+.logout-link {
+    margin-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #ff6b6b !important;
+}
+.logout-link:hover {
+    background-color: rgba(255, 107, 107, 0.1) !important;
+    border-left-color: #ff6b6b !important;
+}
+
+@media (max-width: 768px) {
+    :root { 
+        --header-height: 80px; 
+    }
+    
+    .sidebar {
+        width: 70px;
+        padding: 20px 5px;
+    }
+    .with-sidebar {
+        padding-left: 70px;
+    }
+    .sidebar-title {
+        display: none;
+    }
+    .sidebar-menu a {
+        font-size: 11px;
+        text-align: center;
+        padding: 10px 5px;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+    }
+    .sidebar-menu a:hover {
+        padding-left: 5px;
+        border-left: none;
+        border-bottom-color: var(--action-orange);
+    }
+}
+
+.sidebar-section:last-child {
+    margin-top: auto;
+}

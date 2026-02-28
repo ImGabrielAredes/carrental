@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/styles/visualizar-ativos.css}">
+    <title>Contratos Ativos - Car Rental System</title>
+</head>
+<body>
+    
+    <header>
+        <div class="logo">
+            <a th:href="@{/}"><img th:src="@{/img/CAR-RENTAL.png}" alt="Logo"></a>
+        </div>
+        <div class="user">
+            <a href="#"><img th:src="@{/img/iconuser.png}" alt="Perfil"></a>
+        </div>
+    </header>
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="main-principal with-sidebar">
+        <div class="container">
+            
+            <div class="page-header">
+                <h1>Contratos Ativos</h1>
+                <p>Monitore os veículos que estão atualmente alugados.</p>
+            </div>
+
+            <div id="feedback" style="display:none;" class="feedback-box"></div>
+
+            <div id="contracts" class="contracts-container">
+                <div class="loading-state">Carregando contratos ativos...</div>
+            </div>
+
+            <div class="bottom-actions">
+                <a class="conclude-btn" href="/">Voltar ao Início</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="with-sidebar-footer">
+        <div class="footer-content">
+            <div class="footer-section brand">
+                <h3>Car Rental System</h3>
+                <p>Gestão de frotas inteligente.</p>
+            </div>
+            <div class="footer-section links">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Frotas</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Ajuda</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Fale Conosco</h3>
+                <p><span>📍</span> Av. Brasil, 1000 - Belo Horizonte</p>
+                <p><span>📞</span> (31) 3333-9999</p>
+                <p><span>✉️</span> admin@carrental.com.br</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Car Rental System - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        function showFeedback(text, isError=false){
+            const fb = document.getElementById('feedback');
+            fb.textContent = text;
+            fb.style.display = 'block';
+            fb.className = isError ? 'feedback-box error' : 'feedback-box success';
+        }
+
+        async function loadContracts(){
+            try{
+                const res = await fetch('/api/contratos/ativos');
+                if(!res.ok){ throw new Error('Falha ao carregar contratos ativos'); }
+                const data = await res.json();
+                renderContracts(data);
+            }catch(err){ 
+                showFeedback(err.message, true);
+                document.getElementById('contracts').innerHTML = '<div class="empty-state">Erro ao carregar dados.</div>';
+            }
+        }
+
+        function renderContracts(items){
+            const cont = document.getElementById('contracts');
+            cont.innerHTML = '';
+            
+            if(!items || items.length === 0){
+                cont.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🚗</div>
+                        <h3>Nenhum veículo alugado</h3>
+                        <p>No momento não há contratos ativos em andamento.</p>
+                    </div>`;
+                return;
+            }
+
+            items.forEach(c => {
+                const card = document.createElement('div');
+                card.className = 'contract-card';
+                
+                // HTML do Card atualizado (Layout Moderno)
+                card.innerHTML = `
+                    <div class="card-left">
+                        <div class="car-image-wrapper">
+                            ${c.imageUrl ? `<img src="${c.imageUrl}" alt="Veículo" />` : `<div class='no-image'>Sem Foto</div>`}
+                        </div>
+                    </div>
+                    
+                    <div class="card-center">
+                        <div class="info-block">
+                            <h3 class="vehicle-name">${c.veiculoNome}</h3>
+                            <div class="badge-status active">EM ANDAMENTO</div>
+                        </div>
+                        
+                        <div class="details-grid-card">
+                            <div class="detail-item">
+                                <span class="label">Retirada</span>
+                                <span class="value">${formatDate(c.dataRetirada)}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Devolução Prevista</span>
+                                <span class="value">${formatDate(c.dataDevolucao)}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Valor Total</span>
+                                <span class="value highlight">${formatCurrency(c.valorTotal)}</span>
+                            </div>
+                        </div>
+
+                        <div class="contractor-block">
+                            <span class="label">Cliente:</span> <strong>${c.clienteNome}</strong> 
+                            <span class="separator">•</span> 
+                            <span class="label">Tel:</span> ${c.clienteTelefone}
+                        </div>
+                    </div>
+
+                    <div class="card-right">
+                        <a class="action-btn btn-finalize" href="/visualizar-detalhes-contrato?contratoId=${c.codigoContrato}">
+                            🏁 Finalizar Contrato
+                        </a>
+                    </div>`;
+                
+                cont.appendChild(card);
+            });
+        }
+
+        function formatDate(dt){
+            if(!dt) return '-';
+            const d = new Date(dt);
+            if(Number.isNaN(d.getTime())) return dt;
+            return d.toLocaleString('pt-BR');
+        }
+        function formatCurrency(v){
+            return Number(v).toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+        }
+
+        loadContracts();
+    </script>
+</body>
+</html>

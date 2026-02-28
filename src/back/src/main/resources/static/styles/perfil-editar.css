@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* --- VARIÁVEIS --- */
+:root {
+    --primary-blue: #1E2A38;
+    --action-orange: #F0A500;
+    --action-hover: #d18f00;
+    --bg-cream: #F9F7F2;
+    --bg-white: #FFFFFF;
+    --text-dark: #333333;
+    --text-gray: #666666;
+    --border-light: #EEEEEE;
+    --danger-red: #E74C3C;
+    --header-height: 110px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+}
+
+/* --- HEADER --- */
+header {
+    background-color: var(--primary-blue);
+    padding: 0 40px;
+    height: var(--header-height);
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+header .logo img { height: 120px; width: auto; object-fit: contain; }
+header .user img { 
+    height: 45px; border-radius: 50%; 
+    border: 2px solid rgba(255,255,255,0.2); 
+    transition: transform 0.2s;
+}
+header .user img:hover { transform: scale(1.1); border-color: var(--action-orange); }
+
+/* --- LAYOUT WRAPPER --- */
+.layout-wrapper { display: flex; flex: 1; width: 100%; }
+
+/* --- MAIN --- */
+main {
+    flex: 1; padding: 40px;
+    width: 100%; max-width: 1200px; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center;
+}
+
+.container { width: 100%; max-width: 550px; } /* Largura otimizada para formulário */
+
+.page-header { text-align: center; margin-bottom: 30px; }
+.page-header h1 { font-size: 28px; font-weight: 700; color: var(--primary-blue); margin: 0; }
+.page-header p { font-size: 15px; color: var(--text-gray); margin-top: 5px; }
+
+/* --- EDIT CARD --- */
+.edit-card {
+    background-color: var(--bg-white);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+}
+
+/* Header Visual (Gradiente + Avatar) */
+.card-header-visual {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #2c3e50 100%);
+    padding: 30px 20px;
+    text-align: center;
+    color: white;
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 90px; height: 90px;
+    margin: 0 auto 15px;
+}
+
+.avatar-wrapper img {
+    width: 100%; height: 100%; object-fit: contain;
+    background-color: white; border-radius: 50%;
+    padding: 3px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.edit-icon {
+    position: absolute; bottom: 0; right: 0;
+    background-color: var(--action-orange); color: white;
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid white; font-size: 12px;
+}
+
+.card-header-visual h2 { font-size: 20px; font-weight: 600; margin: 0; }
+
+/* Corpo do Formulário */
+.card-body { padding: 30px 40px; }
+
+.form-group { margin-bottom: 20px; }
+.form-group label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--text-gray); margin-bottom: 8px;
+}
+
+/* Input com Ícone Interno */
+.input-with-icon {
+    position: relative;
+    display: flex; align-items: center;
+}
+
+.input-with-icon i {
+    position: absolute; left: 15px;
+    color: #999; font-size: 16px;
+    transition: color 0.3s;
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding: 12px 15px 12px 45px; /* Espaço para o ícone */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px; font-family: inherit;
+    color: var(--text-dark);
+    outline: none; transition: all 0.3s;
+    background-color: #fafafa;
+}
+
+.input-with-icon input:focus {
+    border-color: var(--action-orange);
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(240, 165, 0, 0.1);
+}
+
+.input-with-icon input:focus + i, 
+.input-with-icon input:focus ~ i {
+    color: var(--action-orange);
+}
+
+.helper-text {
+    display: block; font-size: 11px; color: #888; margin-top: 5px; margin-left: 5px;
+}
+
+/* Botões */
+.form-actions {
+    display: flex; gap: 15px; margin-top: 30px;
+}
+
+.btn-save {
+    flex: 2;
+    background-color: var(--action-orange); color: white;
+    border: none; padding: 12px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-save:hover { background-color: var(--action-hover); transform: translateY(-2px); }
+
+.btn-cancel {
+    flex: 1;
+    background-color: white; color: var(--text-gray);
+    border: 1px solid #ccc; padding: 12px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    text-align: center; text-decoration: none;
+    transition: all 0.2s;
+}
+.btn-cancel:hover { background-color: #f0f0f0; color: var(--text-dark); }
+
+/* --- FOOTER --- */
+footer {
+    background-color: var(--primary-blue); color: var(--bg-cream);
+    padding-top: 40px; width: 100%; border-top: 5px solid var(--action-orange); margin-top: auto;
+}
+.footer-content { display: flex; justify-content: space-around; max-width: 1200px; margin: 0 auto; padding-bottom: 20px; flex-wrap: wrap; }
+.footer-section { flex: 1; min-width: 250px; padding: 0 20px; margin-bottom: 20px; }
+.footer-section h3 { color: #fff; font-size: 16px; margin-bottom: 10px; border: none; position: relative; }
+.footer-section h3::after { content: ''; display: block; width: 30px; height: 2px; background-color: var(--action-orange); margin-top: 5px; }
+.footer-section p, .footer-section ul li a { font-size: 13px; color: #cbd5e0; text-decoration: none; line-height: 1.6; }
+.footer-section ul { list-style: none; padding: 0; }
+.footer-section ul li { margin-bottom: 8px; }
+.footer-section ul li a:hover { color: var(--action-orange); padding-left: 5px; transition: 0.3s; }
+.footer-bottom { background-color: rgba(0, 0, 0, 0.2); text-align: center; padding: 15px; font-size: 12px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+
+/* --- RESPONSIVO --- */
+@media (max-width: 768px) {
+    .container { width: 100%; padding: 0 10px; }
+    .card-body { padding: 30px 20px; }
+    .form-actions { flex-direction: column-reverse; }
+    .btn-cancel, .btn-save { width: 100%; }
+    .footer-content { flex-direction: column; align-items: center; text-align: center; }
+}

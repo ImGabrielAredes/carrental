@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/styles/visualizar-finalizados.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Contratos Finalizados - Car Rental System</title>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a th:href="@{/}"><img th:src="@{/img/CAR-RENTAL.png}" alt="Logo"></a>
+        </div>
+        <div class="user">
+            <a href="#"><img th:src="@{/img/iconuser.png}" alt="Usuário"></a>
+        </div>
+    </header>
+
+    <div class="layout-wrapper">
+        <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+        <main>
+            <div class="container">
+                <div class="page-header">
+                    <h1>Histórico de Contratos</h1>
+                    <p>Visualize todos os processos de locação concluídos.</p>
+                </div>
+
+                <div id="feedback" class="feedback-box" style="display:none;"></div>
+                
+                <div id="contracts" class="contracts-container">
+                    </div>
+
+                <div class="bottom-actions">
+                    <a class="conclude-btn" href="/">
+                        <i class="fas fa-home"></i> Voltar ao Início
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section brand">
+                <h3>Car Rental System</h3>
+                <p>A melhor experiência em mobilidade urbana. <br>Seu destino, nossa paixão.</p>
+            </div>
+            <div class="footer-section links">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Frotas</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Ajuda</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Fale Conosco</h3>
+                <p><span>📍</span> Av. Brasil, 1000 - Belo Horizonte</p>
+                <p><span>📞</span> (31) 3333-9999</p>
+                <p><span>✉️</span> contato@carrental.com.br</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Car Rental System - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        function showFeedback(text, isError=false){
+            const fb = document.getElementById('feedback');
+            fb.textContent = text;
+            fb.style.display = 'block';
+            fb.className = isError ? 'feedback-box error' : 'feedback-box success';
+        }
+
+        async function loadContracts(){
+            try{
+                const res = await fetch('/api/contratos/finalizados');
+                if(!res.ok){ throw new Error('Falha ao carregar contratos finalizados'); }
+                const data = await res.json();
+                renderContracts(data);
+            }catch(err){ showFeedback(err.message, true); }
+        }
+
+        // FUNÇÃO DE RENDERIZAÇÃO ATUALIZADA PARA O NOVO DESIGN
+        function renderContracts(items){
+            const cont = document.getElementById('contracts');
+            cont.innerHTML = '';
+            
+            if(!items || items.length === 0){
+                cont.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon"><i class="fas fa-folder-open"></i></div>
+                        <h3>Nenhum histórico encontrado</h3>
+                        <p>Ainda não há contratos finalizados no sistema.</p>
+                    </div>`;
+                return;
+            }
+
+            items.forEach(c => {
+                const card = document.createElement('div');
+                card.className = 'contract-card';
+                
+                // Estrutura do Card em HTML String
+                card.innerHTML = `
+                    <div class="card-left">
+                        <div class="car-image-wrapper">
+                            ${c.imageUrl 
+                                ? `<img src="${c.imageUrl}" alt="Veículo">` 
+                                : `<div class='no-image'><i class="fas fa-camera-slash"></i></div>`
+                            }
+                        </div>
+                    </div>
+
+                    <div class="card-center">
+                        <div class="info-block">
+                            <h3 class="vehicle-name">${c.veiculoNome}</h3>
+                            <span class="badge-status finished"><i class="fas fa-check"></i> Concluído</span>
+                        </div>
+
+                        <div class="details-grid-card">
+                            <div class="detail-item">
+                                <span class="label">Retirada</span>
+                                <span class="value">${formatDate(c.dataRetirada)}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Devolução</span>
+                                <span class="value">${formatDate(c.dataDevolucao)}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Finalizado em</span>
+                                <span class="value">${formatDate(c.dataFinalizacao)}</span>
+                            </div>
+                        </div>
+
+                        <div class="client-row">
+                            <i class="fas fa-user"></i> ${c.clienteNome} 
+                            <span class="sep">•</span> 
+                            <i class="fas fa-phone"></i> ${c.clienteTelefone}
+                        </div>
+                        
+                        ${c.tipoObservacao ? `
+                            <div class="obs-row">
+                                <i class="fas fa-exclamation-circle"></i> 
+                                <strong>${c.tipoObservacao}:</strong> ${c.descricaoObservacao || ''}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="card-right">
+                        <div class="price-box">
+                            <span class="price-label">Valor Total Pago</span>
+                            <span class="price-value">${formatCurrency(c.valorTotal)}</span>
+                            ${c.valorAdicional ? `<span class="price-sub">(Inclui ${formatCurrency(c.valorAdicional)} de extras)</span>` : ''}
+                        </div>
+                    </div>
+                `;
+                cont.appendChild(card);
+            });
+        }
+
+        function formatDate(dt){
+            if(!dt) return '-';
+            const d = new Date(dt);
+            if(Number.isNaN(d.getTime())) return dt;
+            return d.toLocaleString('pt-BR');
+        }
+        function formatCurrency(v){
+            return Number(v).toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+        }
+
+        loadContracts();
+    </script>
+</body>
+</html>
